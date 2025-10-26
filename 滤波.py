@@ -1,0 +1,18 @@
+import cv2
+img = cv2.imread('recover.jpg')#cv2去噪自动分通道处理
+median1_img=cv2.medianBlur(img,3)
+median2_img=cv2.medianBlur(img,5)
+Gauss_img=cv2.GaussianBlur(img,(5,5),0)
+two_img=cv2.bilateralFilter(img,d=-1,sigmaColor=50,sigmaSpace=50)
+img=cv2.resize(img,(300,400))
+Gauss_img=cv2.resize(Gauss_img,(300,400))
+median1_img=cv2.resize(median1_img,(300,400))
+median2_img=cv2.resize(median2_img,(300,400))
+two_img=cv2.resize(two_img,(300,400))
+cv2.imshow('Original', img)
+cv2.imshow('median1_img', median1_img)
+cv2.imshow('median2_img', median2_img)
+cv2.imshow('Gauss',Gauss_img)
+cv2.imshow('bilateralFilter',two_img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
